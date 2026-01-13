@@ -1,0 +1,66 @@
+@baseUrl = http://localhost:8000
+
+# JWT Access Token
+# Ganti token ini setelah login / refresh token
+@access_token = Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9...
+
+
+###############################################################################
+# AUTHENTICATION API
+###############################################################################
+
+###
+# Register User
+# Endpoint untuk mendaftarkan user baru
+# Public (tidak butuh token)
+POST {{baseUrl}}/api/auth/register
+Accept: application/json
+Content-Type: application/json
+
+{
+  "name": "Example User",
+  "email": "user@email.com",
+  "password": "StrongPassword123!",
+  "password_confirmation": "StrongPassword123!"
+}
+
+
+###
+# Login User
+# Endpoint untuk login dan mendapatkan JWT access token
+# Public (tidak butuh token)
+POST {{baseUrl}}/api/auth/login
+Accept: application/json
+Content-Type: application/json
+
+{
+  "email": "user@email.com",
+  "password": "StrongPassword123!"
+}
+
+
+###
+# Get Authenticated User (Me)
+# Mengambil data user yang sedang login
+# Protected (butuh Authorization Bearer Token)
+GET {{baseUrl}}/api/auth/me
+Accept: application/json
+Authorization: {{access_token}}
+
+
+###
+# Refresh Token
+# Memperbarui JWT access token sebelum expired
+# Protected (butuh Authorization Bearer Token)
+POST {{baseUrl}}/api/auth/refresh
+Accept: application/json
+Authorization: {{access_token}}
+
+
+###
+# Logout User
+# Logout dan invalidasi token
+# Protected (butuh Authorization Bearer Token)
+POST {{baseUrl}}/api/auth/logout
+Accept: application/json
+Authorization: {{access_token}}
